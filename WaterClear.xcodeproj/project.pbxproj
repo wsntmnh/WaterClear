@@ -9,14 +9,16 @@
 /* Begin PBXBuildFile section */
 		BA0000000000000000000001 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000001 /* App.swift */; };
 		BA0000000000000000000002 /* EditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000002 /* EditorView.swift */; };
-		BA0000000000000000000003 /* Inpainter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000003 /* Inpainter.swift */; };
+		BA0000000000000000000003 /* ImageLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000003 /* ImageLoader.swift */; };
+		BA0000000000000000000004 /* Inpainter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000000000000000000004 /* Inpainter.swift */; };
 		BC0000000000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FC0000000000000000000001 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		FA0000000000000000000001 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
 		FA0000000000000000000002 /* EditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorView.swift; sourceTree = "<group>"; };
-		FA0000000000000000000003 /* Inpainter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Inpainter.swift; sourceTree = "<group>"; };
+		FA0000000000000000000003 /* ImageLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageLoader.swift; sourceTree = "<group>"; };
+		FA0000000000000000000004 /* Inpainter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Inpainter.swift; sourceTree = "<group>"; };
 		FC0000000000000000000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		FP0000000000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		PR0000000000000000000001 /* WaterClear.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WaterClear.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -46,7 +48,8 @@
 			children = (
 				FA0000000000000000000001 /* App.swift */,
 				FA0000000000000000000002 /* EditorView.swift */,
-				FA0000000000000000000003 /* Inpainter.swift */,
+				FA0000000000000000000003 /* ImageLoader.swift */,
+				FA0000000000000000000004 /* Inpainter.swift */,
 				FC0000000000000000000001 /* Assets.xcassets */,
 				FP0000000000000000000001 /* Info.plist */,
 			);
@@ -133,7 +136,8 @@
 			files = (
 				BA0000000000000000000001 /* App.swift in Sources */,
 				BA0000000000000000000002 /* EditorView.swift in Sources */,
-				BA0000000000000000000003 /* Inpainter.swift in Sources */,
+				BA0000000000000000000003 /* ImageLoader.swift in Sources */,
+				BA0000000000000000000004 /* Inpainter.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -188,7 +192,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = WaterClear/Info.plist;
@@ -203,7 +207,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.waterclear;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -218,7 +222,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = WaterClear/Info.plist;
@@ -233,7 +237,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.waterclear;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;

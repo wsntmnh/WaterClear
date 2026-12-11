@@ -131,13 +131,22 @@ struct ContentView: View {
         loading = true
         hint = ""
         Task {
-            defer { loading = false }
-            guard let data = try? await item.loadTransferable(type: Data.self),
-                  let raw = UIImage(data: data) else {
+            guard let data = try? await item.loadTransferable(type: Data.self) else {
+                loading = false
                 hint = "这张图读不出来，换一张试试"
                 return
             }
-            editing = EditingImage(image: raw)
+            // 解码和缩放都放到后台，主线程只负责露面
+            let prepared = await Task.detached(priority: .userInitiated) {
+                ImageLoader.thumbnail(from: data)
+            }.value
+
+            loading = false
+            guard let prepared else {
+                hint = "这张图读不出来，换一张试试"
+                return
+            }
+            editing = EditingImage(image: prepared)
             pickerItem = nil
         }
     }

@@ -21,7 +21,7 @@ struct EditorView: View {
     @State private var toast = ""
 
     init(image: UIImage) {
-        _image = State(initialValue: image.prepared(maxDimension: 2400))
+        _image = State(initialValue: ImageLoader.normalized(image))
     }
 
     var body: some View {
@@ -238,15 +238,17 @@ struct EditorView: View {
             toast = "先用手指把水印涂掉"
             return
         }
-        let mask = renderMask()
+        let snapshot = strokes
         let source = image
         let targetMode = mode
         busy = true
         toast = ""
 
         Task {
-            let output = await Task.detached(priority: .userInitiated) {
-                WaterClear.process(image: source, mask: mask, mode: targetMode)
+            // 蒙版渲染也放后台，和像素运算一起跑
+            let output = await Task.detached(priority: .userInitiated) { () -> UIImage? in
+                let mask = EditorView.maskImage(strokes: snapshot, size: source.size)
+                return WaterClear.process(image: source, mask: mask, mode: targetMode)
             }.value
 
             busy = false
@@ -274,8 +276,7 @@ struct EditorView: View {
 
     // MARK: - 蒙版渲染
 
-    private func renderMask() -> UIImage {
-        let size = image.size
+    static func maskImage(strokes: [Stroke], size: CGSize) -> UIImage {
         let format = UIGraphicsImageRendererFormat()
         format.scale = 1
         format.opaque = true
@@ -313,22 +314,5 @@ struct EditorView: View {
         let w = imageSize.width * scale
         let h = imageSize.height * scale
         return CGRect(x: (box.width - w) / 2, y: (box.height - h) / 2, width: w, height: h)
-    }
-}
-
-extension UIImage {
-    /// 摆正方向 + 限制最长边，避免大图算太久
-    func prepared(maxDimension: CGFloat) -> UIImage {
-        let longest = max(size.width, size.height)
-        let scale = longest > maxDimension ? maxDimension / longest : 1
-        let target = CGSize(width: max(1, (size.width * scale).rounded()),
-                            height: max(1, (size.height * scale).rounded()))
-        let format = UIGraphicsImageRendererFormat()
-        format.scale = 1
-        format.opaque = true
-        let renderer = UIGraphicsImageRenderer(size: target, format: format)
-        return renderer.image { _ in
-            draw(in: CGRect(origin: .zero, size: target))
-        }
     }
 }
